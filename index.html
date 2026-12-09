@@ -193,7 +193,14 @@
       .stock { display: none; }
       .hero h1 { font-size: 1.5rem; }
     }
-  </style>
+  
+    .empty { text-align: center; color: var(--muted); padding: 28px 12px; border: 1.5px dashed var(--border); border-radius: 12px; font-size: .92rem; }
+    .empty .big { font-size: 1.6rem; display: block; margin-bottom: 6px; }
+    .chart .col .b.empty-bar { height: 4% !important; background: var(--surface-2); opacity: 1; }
+    .chart .col.today .b.empty-bar { background: var(--surface-2); }
+    .x { background: none; border: 0; color: var(--muted); font-size: 1.1rem; padding: 4px 8px; border-radius: 8px; }
+    .x:hover { background: var(--red-soft); color: var(--red); }
+</style>
 </head>
 <body>
 
@@ -211,7 +218,7 @@
         <a href="#medicines">Medicines</a>
         <a href="#add">Add new</a>
       </nav>
-      <div class="avatar" title="Profile">SR</div>
+      <div class="avatar" title="Profile">👤</div>
     </div>
   </header>
 
@@ -219,8 +226,8 @@
 
     <section class="hero">
       <div>
-        <h1>Good evening 👋</h1>
-        <p>Wednesday, 9 December 2026 · You have <strong id="remaining-text">2 doses</strong> left today.</p>
+        <h1>Welcome to MediTrack</h1>
+        <p id="hero-sub">You haven't added any medicines yet.</p>
       </div>
       <a class="btn" href="#add">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -228,149 +235,51 @@
       </a>
     </section>
 
-    <!-- Stats -->
     <section class="stats">
       <div class="card stat">
         <div class="label">💊 Today's doses</div>
-        <div class="value"><span id="done-count">3</span> / <span id="total-count">5</span></div>
-        <div class="bar"><span id="today-bar" style="width:60%"></span></div>
+        <div class="value"><span id="done-count">0</span> / <span id="total-count">0</span></div>
+        <div class="bar"><span id="today-bar" style="width:0%"></span></div>
       </div>
       <div class="card stat">
         <div class="label">📈 Weekly adherence</div>
-        <div class="value">92%</div>
-        <div class="sub">+4% vs last week</div>
+        <div class="value">—</div>
+        <div class="sub">No data yet</div>
       </div>
       <div class="card stat">
         <div class="label">🔥 Current streak</div>
-        <div class="value">12 days</div>
-        <div class="sub">Best: 21 days</div>
+        <div class="value">0 days</div>
+        <div class="sub">Take a dose to start</div>
       </div>
       <div class="card stat">
         <div class="label">📦 Refills needed</div>
-        <div class="value">2</div>
-        <div class="sub">Within the next 7 days</div>
+        <div class="value" id="refill-count">0</div>
+        <div class="sub">Low stock (7 or fewer)</div>
       </div>
     </section>
 
     <div class="layout">
-
-      <!-- LEFT COLUMN -->
       <div class="stack">
-
         <section class="card" id="schedule">
-          <div class="card-head">
-            <h2>Today's schedule</h2>
-            <small>Tap the circle to mark as taken</small>
-          </div>
-
-          <div class="slot">
-            <div class="slot-title">Morning</div>
-            <div class="dose taken" data-dose>
-              <div class="pill-icon c-teal">💊</div>
-              <div class="info"><div class="name">Metformin</div><div class="meta">500 mg · 1 tablet · with breakfast</div></div>
-              <div class="time">08:00</div>
-              <button class="check" aria-label="Toggle taken"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></button>
-            </div>
-            <div class="dose taken" data-dose>
-              <div class="pill-icon c-amber">☀️</div>
-              <div class="info"><div class="name">Vitamin D3</div><div class="meta">1000 IU · 1 capsule</div></div>
-              <div class="time">08:05</div>
-              <button class="check" aria-label="Toggle taken"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></button>
-            </div>
-          </div>
-
-          <div class="slot">
-            <div class="slot-title">Afternoon</div>
-            <div class="dose taken" data-dose>
-              <div class="pill-icon c-red">❤️</div>
-              <div class="info"><div class="name">Amlodipine</div><div class="meta">5 mg · 1 tablet</div></div>
-              <div class="time">14:00</div>
-              <button class="check" aria-label="Toggle taken"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></button>
-            </div>
-          </div>
-
-          <div class="slot">
-            <div class="slot-title">Evening &amp; Night</div>
-            <div class="dose" data-dose>
-              <div class="pill-icon c-green">🟢</div>
-              <div class="info"><div class="name">Atorvastatin <span class="badge due">Due now</span></div><div class="meta">20 mg · 1 tablet · after dinner</div></div>
-              <div class="time">20:00</div>
-              <button class="check" aria-label="Toggle taken"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></button>
-            </div>
-            <div class="dose" data-dose>
-              <div class="pill-icon c-teal">🐟</div>
-              <div class="info"><div class="name">Omega-3</div><div class="meta">1000 mg · 1 capsule</div></div>
-              <div class="time">22:00</div>
-              <button class="check" aria-label="Toggle taken"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></button>
-            </div>
-          </div>
+          <div class="card-head"><h2>Today's schedule</h2><small>Tap the circle to mark as taken</small></div>
+          <div id="schedule-list"></div>
         </section>
 
         <section class="card" id="medicines">
-          <div class="card-head">
-            <h2>My medicines</h2>
-            <small id="med-count">5 active</small>
-          </div>
-          <div id="med-list">
-            <div class="med">
-              <div class="pill-icon c-teal">💊</div>
-              <div class="info"><div class="name">Metformin <span class="badge ok">Active</span></div><div class="meta">500 mg · Once daily · Type 2 diabetes</div></div>
-              <div class="stock">42 left<div class="bar"><span style="width:70%"></span></div></div>
-            </div>
-            <div class="med">
-              <div class="pill-icon c-amber">☀️</div>
-              <div class="info"><div class="name">Vitamin D3 <span class="badge ok">Active</span></div><div class="meta">1000 IU · Once daily · Supplement</div></div>
-              <div class="stock">9 left<div class="bar crit"><span style="width:15%"></span></div></div>
-            </div>
-            <div class="med">
-              <div class="pill-icon c-red">❤️</div>
-              <div class="info"><div class="name">Amlodipine <span class="badge low">Refill soon</span></div><div class="meta">5 mg · Once daily · Blood pressure</div></div>
-              <div class="stock">6 left<div class="bar crit"><span style="width:10%"></span></div></div>
-            </div>
-            <div class="med">
-              <div class="pill-icon c-green">🟢</div>
-              <div class="info"><div class="name">Atorvastatin <span class="badge ok">Active</span></div><div class="meta">20 mg · Once daily · Cholesterol</div></div>
-              <div class="stock">24 left<div class="bar warn"><span style="width:40%"></span></div></div>
-            </div>
-            <div class="med">
-              <div class="pill-icon c-teal">🐟</div>
-              <div class="info"><div class="name">Omega-3 <span class="badge ok">Active</span></div><div class="meta">1000 mg · Once daily · Supplement</div></div>
-              <div class="stock">51 left<div class="bar"><span style="width:85%"></span></div></div>
-            </div>
-          </div>
+          <div class="card-head"><h2>My medicines</h2><small id="med-count">0 active</small></div>
+          <div id="med-list"></div>
         </section>
       </div>
 
-      <!-- RIGHT COLUMN -->
       <div class="stack">
-
         <section class="card">
           <div class="card-head"><h2>Last 7 days</h2><small>Doses taken</small></div>
-          <div class="chart">
-            <div class="col"><div class="b" style="height:100%"></div><span>Thu</span></div>
-            <div class="col"><div class="b" style="height:100%"></div><span>Fri</span></div>
-            <div class="col miss"><div class="b" style="height:80%"></div><span>Sat</span></div>
-            <div class="col"><div class="b" style="height:100%"></div><span>Sun</span></div>
-            <div class="col"><div class="b" style="height:100%"></div><span>Mon</span></div>
-            <div class="col"><div class="b" style="height:100%"></div><span>Tue</span></div>
-            <div class="col today"><div class="b" id="today-col" style="height:60%"></div><span>Wed</span></div>
-          </div>
+          <div class="chart" id="chart"></div>
         </section>
 
         <section class="card">
           <div class="card-head"><h2>Reminders</h2></div>
-          <div class="reminder red">
-            <div>🚨</div>
-            <div><b>Refill Amlodipine</b><small>Only 6 tablets left · Dr. Mehta · Apollo Pharmacy</small></div>
-          </div>
-          <div class="reminder">
-            <div>⚠️</div>
-            <div><b>Vitamin D3 running low</b><small>9 capsules left · ~9 days of supply</small></div>
-          </div>
-          <div class="reminder" style="background:var(--primary-soft)">
-            <div>📅</div>
-            <div><b>Doctor visit · 18 Dec</b><small>Quarterly check-up with Dr. Mehta, 11:30 AM</small></div>
-          </div>
+          <div id="reminders"></div>
         </section>
 
         <section class="card" id="add">
@@ -408,60 +317,140 @@
     </div>
   </main>
 
-  <footer>MediTrack · Starter template with hardcoded sample data · Not medical advice</footer>
+  <footer>MediTrack · Not medical advice</footer>
 
   <script>
-    // Toggle a dose as taken / not taken and update the progress numbers.
-    const doses = document.querySelectorAll('[data-dose]');
-    const total = doses.length;
+    // Starts empty. Data lives in memory only (resets on refresh).
+    const meds = [];
+    const CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>';
+    const $ = id => document.getElementById(id);
 
-    function refresh() {
-      const done = document.querySelectorAll('[data-dose].taken').length;
-      const left = total - done;
-      const pct = Math.round((done / total) * 100);
-      document.getElementById('done-count').textContent = done;
-      document.getElementById('total-count').textContent = total;
-      document.getElementById('today-bar').style.width = pct + '%';
-      document.getElementById('today-col').style.height = Math.max(pct, 4) + '%';
-      document.getElementById('remaining-text').textContent =
-        left === 0 ? 'no doses' : left + (left === 1 ? ' dose' : ' doses');
+    function el(tag, cls, text) {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+    function empty(icon, msg) {
+      const d = el('div', 'empty');
+      d.append(el('span', 'big', icon), msg);
+      return d;
+    }
+    function slotOf(time) {
+      const h = parseInt(time.split(':')[0], 10);
+      return h < 12 ? 'Morning' : h < 17 ? 'Afternoon' : 'Evening & Night';
     }
 
-    doses.forEach(d => {
-      d.querySelector('.check').addEventListener('click', () => {
-        d.classList.toggle('taken');
-        const due = d.querySelector('.badge.due');
-        if (due) due.style.display = d.classList.contains('taken') ? 'none' : '';
-        refresh();
+    function renderSchedule() {
+      const box = $('schedule-list');
+      box.replaceChildren();
+      if (!meds.length) { box.append(empty('🗓️', 'Nothing scheduled. Add a medicine to see today\'s doses here.')); return; }
+      const sorted = [...meds].sort((a, b) => a.time.localeCompare(b.time));
+      ['Morning', 'Afternoon', 'Evening & Night'].forEach(name => {
+        const items = sorted.filter(m => slotOf(m.time) === name);
+        if (!items.length) return;
+        const slot = el('div', 'slot');
+        slot.append(el('div', 'slot-title', name));
+        items.forEach(m => {
+          const row = el('div', 'dose' + (m.taken ? ' taken' : ''));
+          row.append(el('div', 'pill-icon c-teal', '💊'));
+          const info = el('div', 'info');
+          info.append(el('div', 'name', m.name), el('div', 'meta', m.dose + ' · ' + m.freq));
+          const btn = el('button', 'check'); btn.setAttribute('aria-label', 'Toggle taken'); btn.innerHTML = CHECK;
+          btn.onclick = () => { m.taken = !m.taken; if (m.taken && m.stock > 0) m.stock--; else if (!m.taken) m.stock++; render(); };
+          row.append(info, el('div', 'time', m.time), btn);
+          slot.append(row);
+        });
+        box.append(slot);
       });
-    });
+    }
 
-    // Add a medicine to the list (in-memory only, resets on refresh).
-    document.getElementById('add-form').addEventListener('submit', e => {
+    function renderMeds() {
+      const box = $('med-list');
+      box.replaceChildren();
+      $('med-count').textContent = meds.length + ' active';
+      if (!meds.length) { box.append(empty('💊', 'No medicines yet.')); return; }
+      meds.forEach((m, i) => {
+        const low = m.stock <= 7;
+        const row = el('div', 'med');
+        row.append(el('div', 'pill-icon c-teal', '💊'));
+        const info = el('div', 'info');
+        const name = el('div', 'name', m.name + ' ');
+        name.append(el('span', 'badge ' + (low ? 'low' : 'ok'), low ? 'Refill soon' : 'Active'));
+        info.append(name, el('div', 'meta', m.dose + ' · ' + m.freq));
+        const stock = el('div', 'stock', m.stock + ' left');
+        const bar = el('div', 'bar ' + (m.stock <= 7 ? 'crit' : m.stock <= 15 ? 'warn' : ''));
+        const fill = el('span'); fill.style.width = Math.min(100, m.stock * 2) + '%';
+        bar.append(fill); stock.append(bar);
+        const del = el('button', 'x', '✕'); del.title = 'Remove';
+        del.onclick = () => { meds.splice(i, 1); render(); };
+        row.append(info, stock, del);
+        box.append(row);
+      });
+    }
+
+    function renderReminders() {
+      const box = $('reminders');
+      box.replaceChildren();
+      const low = meds.filter(m => m.stock <= 7);
+      $('refill-count').textContent = low.length;
+      if (!low.length) { box.append(empty('🔔', 'No reminders right now.')); return; }
+      low.forEach(m => {
+        const r = el('div', 'reminder' + (m.stock <= 3 ? ' red' : ''));
+        const t = el('div'); t.append(el('b', '', 'Refill ' + m.name), el('small', '', 'Only ' + m.stock + ' left'));
+        r.append(el('div', '', m.stock <= 3 ? '🚨' : '⚠️'), t);
+        box.append(r);
+      });
+    }
+
+    function renderStats() {
+      const total = meds.length, done = meds.filter(m => m.taken).length;
+      const pct = total ? Math.round(done / total * 100) : 0;
+      $('done-count').textContent = done;
+      $('total-count').textContent = total;
+      $('today-bar').style.width = pct + '%';
+      const left = total - done;
+      $('hero-sub').textContent = !total ? "You haven't added any medicines yet."
+        : left === 0 ? 'All done for today. 🎉'
+        : 'You have ' + left + (left === 1 ? ' dose' : ' doses') + ' left today.';
+      renderChart(pct);
+    }
+
+    function renderChart(todayPct) {
+      const box = $('chart');
+      box.replaceChildren();
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(); d.setDate(d.getDate() - i);
+        days.push(d.toLocaleDateString('en-US', { weekday: 'short' }));
+      }
+      days.forEach((label, i) => {
+        const col = el('div', 'col' + (i === 6 ? ' today' : ''));
+        const b = el('div', 'b'); // past days: no history yet
+        if (i === 6 && todayPct > 0) b.style.height = todayPct + '%'; else b.classList.add('empty-bar');
+        col.append(b, el('span', '', label));
+        box.append(col);
+      });
+    }
+
+    function render() { renderSchedule(); renderMeds(); renderReminders(); renderStats(); }
+
+    $('add-form').addEventListener('submit', e => {
       e.preventDefault();
-      const name = document.getElementById('f-name').value.trim();
-      const dose = document.getElementById('f-dose').value.trim();
-      const freq = document.getElementById('f-freq').value;
-      const stock = document.getElementById('f-stock').value || 0;
-      const row = document.createElement('div');
-      row.className = 'med';
-      row.innerHTML =
-        '<div class="pill-icon c-teal">💊</div>' +
-        '<div class="info"><div class="name"></div><div class="meta"></div></div>' +
-        '<div class="stock"></div>';
-      row.querySelector('.name').innerHTML = '<span></span> <span class="badge ok">New</span>';
-      row.querySelector('.name span').textContent = name;
-      row.querySelector('.meta').textContent = dose + ' · ' + freq;
-      row.querySelector('.stock').innerHTML = stock + ' left<div class="bar"><span style="width:' + Math.min(100, stock * 2) + '%"></span></div>';
-      document.getElementById('med-list').appendChild(row);
-      document.getElementById('med-count').textContent =
-        document.querySelectorAll('#med-list .med').length + ' active';
+      meds.push({
+        name: $('f-name').value.trim(),
+        dose: $('f-dose').value.trim(),
+        time: $('f-time').value,
+        freq: $('f-freq').value,
+        stock: parseInt($('f-stock').value, 10) || 0,
+        taken: false
+      });
       e.target.reset();
-      document.getElementById('f-time').value = '09:00';
-      row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      $('f-time').value = '09:00';
+      render();
     });
 
-    refresh();
+    render();
   </script>
 </body>
 </html>
